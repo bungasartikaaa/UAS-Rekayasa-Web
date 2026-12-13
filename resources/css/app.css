@@ -1,0 +1,1221 @@
+
+@import 'tailwindcss';
+@import "bootstrap/dist/css/bootstrap.min.css";
+
+/* ==============================
+   GLOBAL
+============================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #ffffff;
+    color: #292723;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* ==============================
+   PUBLIC WEBSITE
+============================== */
+
+.fashion-home {
+    background: #f7f5f0;
+    color: #292723;
+}
+
+.fashion-home a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* NAVBAR */
+
+.fashion-navbar {
+    min-height: 85px;
+    padding: 0 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f7f5f0;
+    position: relative;
+    z-index: 100;
+}
+
+.fashion-logo {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    letter-spacing: 4px;
+    font-weight: bold;
+}
+
+.fashion-nav-links {
+    display: flex;
+    gap: 35px;
+    font-size: 13px;
+}
+
+.fashion-nav-links a:hover {
+    text-decoration: underline;
+}
+
+.admin-login {
+    display: inline-block;
+    position: relative;
+    z-index: 101;
+    cursor: pointer;
+    border: 1px solid #292723;
+    padding: 12px 20px;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #292723;
+    background: transparent;
+    pointer-events: auto;
+}
+
+.admin-login:hover {
+    background: #292723;
+    color: white;
+}
+
+/* HERO */
+
+.fashion-hero {
+    min-height: 570px;
+    padding: 60px 9%;
+    display: grid;
+    grid-template-columns: 1fr 0.85fr;
+    align-items: center;
+    gap: 50px;
+    position: relative;
+    background: #e9e5dc;
+}
+
+.hero-label,
+.section-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #81796f;
+}
+
+.hero-content h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(45px, 6vw, 78px);
+    line-height: 0.98;
+    font-weight: normal;
+    margin: 25px 0;
+}
+
+.hero-description {
+    max-width: 340px;
+    color: #68635c;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.hero-button {
+    display: inline-block;
+    background: #292723;
+    color: white !important;
+    padding: 16px 25px;
+    margin-top: 20px;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.hero-button:hover {
+    background: #514c43;
+}
+
+/* HERO IMAGE */
+
+.hero-visual {
+    width: 100%;
+    max-width: 430px;
+    margin-left: auto;
+    text-align: center;
+}
+
+.hero-image-placeholder {
+    width: 100%;
+    height: 350px;
+    max-height: 350px;
+    background: #bcb3a5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    overflow: hidden;
+}
+
+.hero-image-placeholder span {
+    font-family: Georgia, serif;
+    font-size: 55px;
+    letter-spacing: 5px;
+}
+
+.hero-image-placeholder p {
+    letter-spacing: 4px;
+    font-size: 12px;
+}
+
+.hero-image-placeholder small {
+    font-size: 10px;
+}
+
+.hero-caption {
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-top: 15px;
+}
+
+.hero-number {
+    position: absolute;
+    bottom: 25px;
+    left: 9%;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* ==============================
+   HOME COLLECTION
+============================== */
+
+.collection-section {
+    padding: 90px 10%;
+    display: block;
+}
+
+.collection-section h2,
+.section-heading h2 {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    font-weight: normal;
+}
+
+.collection-section > p {
+    max-width: 350px;
+    color: #777;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.collection-description {
+    margin-top: 20px;
+}
+
+/* ==============================
+   CAMPAIGN
+============================== */
+
+.campaign-section {
+    padding: 75px 10%;
+    background: #eeeae2;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.section-heading > span {
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.campaign-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 70px;
+    align-items: center;
+}
+
+.campaign-placeholder {
+    height: 400px;
+    background: #a99f91;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+.campaign-placeholder h3 {
+    font-family: Georgia, serif;
+    font-size: 55px;
+    text-align: center;
+    font-weight: normal;
+    line-height: 1;
+}
+
+.campaign-placeholder p {
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.campaign-info h2 {
+    font-family: Georgia, serif;
+    font-size: 55px;
+    font-weight: normal;
+}
+
+.campaign-info > p:not(.section-label) {
+    color: #777;
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+.campaign-note {
+    margin-top: 35px;
+    letter-spacing: 3px;
+    font-size: 11px !important;
+}
+
+/* ==============================
+   ABOUT
+============================== */
+
+.about-section {
+    padding: 100px 10%;
+    text-align: center;
+}
+
+.about-section h2 {
+    font-family: Georgia, serif;
+    font-size: 45px;
+    font-weight: normal;
+    line-height: 1.2;
+}
+
+.about-section > p:last-child {
+    max-width: 500px;
+    margin: 20px auto;
+    color: #777;
+    line-height: 1.8;
+}
+
+/* ==============================
+   FOOTER
+============================== */
+
+.fashion-footer {
+    padding: 55px 20px;
+    background: #292723;
+    color: white;
+    text-align: center;
+}
+
+.fashion-footer h2 {
+    font-family: Georgia, serif;
+    letter-spacing: 5px;
+}
+
+.fashion-footer p,
+.fashion-footer small {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #c1bbb2;
+}
+
+/* ==============================
+   LOGIN PAGE
+============================== */
+
+.login-page {
+    min-height: 100vh;
+    background: #e9e5dc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 45px;
+    background: #fff;
+    border: none;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.06);
+}
+
+.login-logo {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    letter-spacing: 5px;
+}
+
+.login-subtitle {
+    color: #888;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.login-card .form-label {
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.login-card .form-control {
+    padding: 12px;
+    border-radius: 0;
+    border-color: #ddd;
+}
+
+.login-card .form-control:focus {
+    border-color: #292723;
+    box-shadow: none;
+}
+
+.login-button {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #292723;
+    background: #292723;
+    color: white;
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+.login-button:hover {
+    background: #514c43;
+}
+
+.login-back {
+    display: block;
+    text-align: center;
+    margin-top: 22px;
+    font-size: 12px;
+    color: #777;
+}
+
+/* ==============================
+   ADMIN LAYOUT
+============================== */
+
+.admin-body {
+    background: #f7f6f3;
+    color: #292929;
+}
+
+.admin-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+.admin-sidebar {
+    width: 245px;
+    background: #22211f;
+    color: white;
+    padding: 30px 22px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.sidebar-brand {
+    margin-bottom: 55px;
+}
+
+.sidebar-brand h2 {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    letter-spacing: 3px;
+}
+
+.sidebar-brand small {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #aaa;
+}
+
+.sidebar-heading {
+    color: #999;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.sidebar-link {
+    display: block;
+    padding: 13px;
+    color: #ddd;
+    text-decoration: none;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+    background: #3a3936;
+    color: white;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.sidebar-bottom a,
+.sidebar-bottom button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    color: #ddd;
+    background: none;
+    border: none;
+    text-align: left;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.sidebar-bottom a:hover,
+.sidebar-bottom button:hover {
+    background: #3a3936;
+}
+
+.admin-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.admin-header {
+    background: white;
+    padding: 20px 35px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.admin-header small {
+    color: #999;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.admin-header h5 {
+    margin: 5px 0 0;
+}
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+}
+
+.profile-icon {
+    width: 35px;
+    height: 35px;
+    background: #e8e2d9;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.admin-page {
+    padding: 35px;
+}
+
+/* ADMIN CARDS */
+
+.admin-page .card {
+    border-radius: 3px;
+}
+
+.dashboard-stat-card {
+    min-height: 175px;
+    height: 100%;
+    overflow-wrap: anywhere;
+}
+
+.admin-page .btn-dark {
+    background: #292723;
+    border-color: #292723;
+    border-radius: 0;
+}
+
+/* ==============================
+   CAMPAIGN ADMIN TABLE
+============================== */
+
+table.campaign-table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    border: 1px solid #bfc3c7 !important;
+}
+
+table.campaign-table th,
+table.campaign-table td {
+    border: 1px solid #bfc3c7 !important;
+    padding: 12px !important;
+}
+
+table.campaign-table thead th {
+    background-color: #292723 !important;
+    color: white !important;
+    border: 1px solid #555 !important;
+}
+
+table.campaign-table tbody tr:nth-child(even) {
+    background-color: #f5f5f5 !important;
+}
+
+/* ==============================
+   CAMPAIGN ADMIN CARD
+============================== */
+
+.campaign-card {
+    height: 100%;
+    background: #fff;
+    transition: transform 0.3s ease;
+}
+
+.campaign-card:hover {
+    transform: translateY(-5px);
+}
+
+.campaign-card-image {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: #f2f0eb;
+}
+
+.campaign-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.campaign-card-info {
+    padding: 18px 4px;
+}
+
+.campaign-card-info h3 {
+    font-size: 19px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.campaign-card-info p {
+    margin-bottom: 6px;
+}
+
+.campaign-price {
+    font-weight: 600;
+    color: #29251f;
+}
+
+/* ==============================
+   PUBLIC COLLECTION PAGE
+============================== */
+
+.collection-page {
+    padding: 80px 8%;
+    background: #f7f5f0;
+    min-height: 80vh;
+}
+
+.collection-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.collection-header h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(38px, 5vw, 65px);
+    font-weight: normal;
+    letter-spacing: 3px;
+    margin: 20px 0;
+}
+
+.collection-header > p:last-child {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.collection-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 35px 22px;
+}
+
+.collection-card {
+    min-width: 0;
+    background: transparent;
+}
+
+.campaign-card-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.campaign-detail-section {
+    padding: 75px 10%;
+    background: #eeeae2;
+}
+
+.campaign-detail-back {
+    display: inline-block;
+    margin-bottom: 30px;
+    color: #292723;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.campaign-detail-grid {
+    display: grid;
+    grid-template-columns: minmax(280px, 0.8fr) 1.2fr;
+    gap: 60px;
+    align-items: start;
+}
+
+.campaign-detail-image {
+    background: #ddd7cc;
+}
+
+.campaign-detail-image img {
+    width: 100%;
+    max-height: 620px;
+    display: block;
+    object-fit: cover;
+}
+
+.campaign-detail-content h1 {
+    margin: 8px 0 30px;
+    font-family: Georgia, serif;
+    font-size: clamp(38px, 6vw, 72px);
+    font-weight: normal;
+}
+
+.campaign-detail-list {
+    margin: 0;
+    border-top: 1px solid #c9c1b4;
+}
+
+.campaign-detail-list div {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 20px;
+    padding: 16px 0;
+    border-bottom: 1px solid #c9c1b4;
+}
+
+.campaign-detail-list dt {
+    color: #898176;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 11px;
+}
+
+.campaign-detail-list dd {
+    margin: 0;
+}
+
+.campaign-detail-concept {
+    margin-top: 30px;
+}
+
+.campaign-detail-concept h2 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.campaign-detail-concept p {
+    line-height: 1.8;
+    white-space: pre-line;
+}
+
+@media (max-width: 768px) {
+    .campaign-detail-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .campaign-detail-list div {
+        grid-template-columns: 110px 1fr;
+    }
+}
+
+.collection-image {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: #e9e5dc;
+}
+
+.collection-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.collection-card:hover .collection-image img {
+    transform: scale(1.05);
+}
+
+.collection-info {
+    padding: 18px 0;
+}
+
+.collection-info p {
+    color: #898176;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.collection-info h3 {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-weight: normal;
+    margin-bottom: 8px;
+}
+
+.collection-info span {
+    font-size: 12px;
+    color: #777;
+}
+
+.collection-pagination {
+    margin-top: 55px;
+    display: flex;
+    justify-content: center;
+}
+
+.collection-pagination .pagination {
+    gap: 8px;
+}
+
+.collection-pagination .page-link {
+    color: #292723;
+    border-radius: 0;
+    border-color: #ddd;
+}
+
+.collection-pagination .active .page-link {
+    background: #292723;
+    border-color: #292723;
+    color: white;
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 992px) {
+
+    .collection-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .fashion-navbar {
+        padding: 15px 5%;
+        height: auto;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .fashion-nav-links {
+        gap: 15px;
+        font-size: 11px;
+    }
+
+    .fashion-hero,
+    .campaign-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .fashion-hero {
+        padding: 45px 7%;
+        gap: 30px;
+        min-height: auto;
+    }
+
+    .hero-visual {
+        max-width: 100%;
+        margin: 0 auto;
+    }
+
+    .hero-image-placeholder {
+        height: 350px;
+        max-height: 350px;
+    }
+
+    .collection-section,
+    .section-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .collection-section,
+    .campaign-section {
+        padding: 55px 7%;
+    }
+
+    .campaign-grid {
+        gap: 30px;
+    }
+
+    .admin-sidebar {
+        width: 170px;
+        padding: 20px 12px;
+    }
+
+    .admin-header {
+        padding: 18px;
+    }
+
+    .admin-page {
+        padding: 18px;
+    }
+
+    .collection-page {
+        padding: 55px 6%;
+    }
+
+    .collection-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 25px 15px;
+    }
+
+    .collection-header {
+        margin-bottom: 40px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .fashion-nav-links {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .fashion-hero {
+        gap: 30px;
+    }
+
+    .hero-image-placeholder {
+        height: 280px;
+    }
+
+    .campaign-placeholder {
+        height: 300px;
+    }
+
+    .login-card {
+        padding: 30px 22px;
+    }
+
+    .admin-sidebar {
+        width: 125px;
+        padding: 15px 8px;
+    }
+
+    .sidebar-brand h2 {
+        font-size: 23px;
+    }
+
+    .sidebar-link,
+    .sidebar-bottom a,
+    .sidebar-bottom button {
+        font-size: 11px;
+        padding: 10px 5px;
+    }
+
+    .collection-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+.featured-talents {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 35px;
+}
+
+.talent-card {
+    min-width: 0;
+}
+
+.talent-image {
+    width: 100%;
+    height: 480px;
+    overflow: hidden;
+    background: #e5e0d8;
+}
+
+.talent-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+}
+
+.talent-info {
+    padding: 22px 0;
+}
+
+.talent-info h3 {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: normal;
+    margin: 8px 0;
+}
+
+.talent-info span {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #888;
+}
+
+.talent-info > p:last-child {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-top: 15px;
+}
+
+@media (max-width: 768px) {
+    .featured-talents {
+        grid-template-columns: 1fr;
+    }
+
+    .talent-image {
+        height: 400px;
+    }
+}
+
+
+.fashion-footer {
+    padding: 55px 9% 25px;
+    background: #292723;
+    color: white;
+    text-align: left;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    padding-bottom: 40px;
+}
+
+.footer-brand h2 {
+    font-family: Georgia, serif;
+    font-size: 35px;
+    letter-spacing: 5px;
+}
+
+.footer-brand p,
+.footer-contact p {
+    color: #c1bbb2;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.footer-contact {
+    max-width: 320px;
+}
+
+.footer-contact h3 {
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.footer-contact a {
+    display: inline-block;
+    margin-top: 12px;
+    color: white;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-decoration: underline;
+}
+
+.footer-bottom {
+    border-top: 1px solid #514d46;
+    padding-top: 20px;
+    color: #aaa;
+    font-size: 10px;
+}
+
+@media (max-width: 600px) {
+    .footer-content {
+        flex-direction: column;
+    }
+}
+
+.contact-information {
+    margin-top: 40px;
+}
+
+.contact-information h3 {
+    font-size: 14px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.contact-information p {
+    margin-bottom: 12px;
+    color: #777;
+}
+
+
+.brand-identity {
+    padding: 100px 7%;
+    background: #f7f5f0;
+    text-align: center;
+}
+
+.brand-identity h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(38px, 6vw, 68px);
+    font-weight: normal;
+    line-height: 1.1;
+    margin: 25px 0;
+}
+
+.brand-description {
+    max-width: 650px;
+    margin: 0 auto;
+    color: #777;
+    line-height: 1.9;
+}
+
+.brand-values {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 75px;
+    text-align: left;
+}
+
+.brand-values div {
+    border-top: 1px solid #ccc;
+    padding-top: 25px;
+}
+
+.brand-values span {
+    color: #999;
+    font-size: 13px;
+}
+
+.brand-values h3 {
+    font-family: Georgia, serif;
+    font-size: 27px;
+    font-weight: normal;
+    margin: 18px 0 12px;
+}
+
+.brand-values p {
+    color: #777;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .brand-values {
+        grid-template-columns: 1fr;
+    }
+
+    .brand-identity {
+        padding: 65px 6%;
+    }
+}
+
+
+.campaign-search {
+    display: flex;
+    gap: 12px;
+    margin: 40px 0;
+    max-width: 600px;
+}
+
+.campaign-search input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px 16px;
+    border: 1px solid #d8d5ce;
+    background: #fff;
+    outline: none;
+}
+
+.campaign-search input:focus {
+    border-color: #333;
+}
+
+.campaign-search button {
+    padding: 13px 25px;
+    background: #252525;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.campaign-search a {
+    align-self: center;
+    color: #555;
+    text-decoration: none;
+}
+
+.campaign-pagination {
+    margin-top: 45px;
+}
+
+.campaign-pagination nav {
+    display: flex;
+    justify-content: center;
+}
+
+.campaign-pagination svg {
+    width: 18px;
+    height: 18px;
+}
+
+@media (max-width: 600px) {
+    .campaign-search {
+        flex-wrap: wrap;
+    }
+
+    .campaign-search input {
+        flex-basis: 100%;
+    }
+}
+
+
+
+/* ==============================
+   TAILWIND SOURCES
+============================== */
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
