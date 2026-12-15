@@ -28,7 +28,13 @@ Route::get('/media/{path}', function (string $path): BinaryFileResponse {
 
     abort_unless($storage->exists($path), 404);
 
-    return response()->file($storage->path($path));
+    $response = response()->file($storage->path($path));
+    $response->setMaxAge(0);
+    $response->setSharedMaxAge(0);
+    $response->setPrivate();
+    $response->headers->set('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
+
+    return $response;
 })->where('path', '.*');
 
 // Halaman Publik

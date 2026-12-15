@@ -42,7 +42,11 @@ class Talent extends Model
 
         if (str_starts_with($this->foto, 'talents/')) {
             if (Storage::disk('public')->exists($this->foto)) {
-                return url('/media/'.$this->foto);
+                $version = $this->updated_at
+                    ? $this->updated_at->format('YmdHis')
+                    : sha1($this->foto);
+
+                return url('/media/'.$this->foto.'?v='.$version);
             }
 
             return asset('assets/images/bguas.jpeg');

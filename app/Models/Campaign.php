@@ -59,7 +59,11 @@ class Campaign extends Model
 
         if (str_starts_with($this->gambar, 'campaigns/')) {
             if (Storage::disk('public')->exists($this->gambar)) {
-                return url('/media/'.$this->gambar);
+                $version = $this->updated_at
+                    ? $this->updated_at->format('YmdHis')
+                    : sha1($this->gambar);
+
+                return url('/media/'.$this->gambar.'?v='.$version);
             }
 
             return asset('assets/images/bguas.jpeg');

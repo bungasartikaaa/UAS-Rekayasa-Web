@@ -109,7 +109,7 @@
                                 </td>
 
                                 <td>
-                                    <img src="{{ $campaign->gambar_url }}"
+                                    <img                                     src="{{ $campaign->gambar_url }}"
                                         alt="{{ $campaign->nama_produk }}"
                                         width="65"
                                         height="75"
