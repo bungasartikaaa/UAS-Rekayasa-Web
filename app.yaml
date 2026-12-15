@@ -8,7 +8,7 @@ env:
   APP_DEBUG: "false"
   APP_URL: "https://nuve-agency.wasmer.app"
   DB_CONNECTION: "mysql"
-  SESSION_DRIVER: "cookie"
+  SESSION_DRIVER: "file"
   CACHE_STORE: "file"
   QUEUE_CONNECTION: "database"
   FILESYSTEM_DISK: "public"
