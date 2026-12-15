@@ -32,6 +32,17 @@ echo 'Campaign file: '.($campaign?->gambar
     ? (Storage::disk('public')->exists($campaign->gambar) ? 'present' : 'missing')
     : 'none')."\n";
 echo 'Campaign URL: '.($campaign?->gambar_url ?: 'none')."\n";
+echo 'Campaign blob hash: ';
+if ($campaign?->gambar_data) {
+    $encoded = str_starts_with($campaign->gambar_data, 'data:')
+        ? substr($campaign->gambar_data, strpos($campaign->gambar_data, ',') + 1)
+        : $campaign->gambar_data;
+    $binary = base64_decode(preg_replace('/\s+/', '', $encoded), true);
+    echo $binary !== false ? substr(hash('sha256', $binary), 0, 16) : 'invalid';
+} else {
+    echo 'none';
+}
+echo PHP_EOL;
 
 echo 'Latest talent: '.($talent?->nama_talent ?: 'none')."\n";
 echo 'Talent photo: '.($talent?->foto ?: 'none')."\n";

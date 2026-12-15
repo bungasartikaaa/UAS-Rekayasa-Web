@@ -60,7 +60,18 @@ class Campaign extends Model
         }
 
         if ($this->gambar_data) {
-            return url('/campaign-image/'.$this->id_campaign);
+            $binary = base64_decode(
+                str_starts_with($this->gambar_data, 'data:')
+                    ? substr($this->gambar_data, strpos($this->gambar_data, ',') + 1)
+                    : $this->gambar_data,
+                true
+            );
+
+            $version = $binary !== false
+                ? substr(hash('sha256', $binary), 0, 16)
+                : ($this->updated_at?->format('YmdHis') ?? $this->id_campaign);
+
+            return url('/campaign-image/'.$this->id_campaign.'?v='.$version);
         }
 
         if (str_starts_with($this->gambar, 'campaigns/')) {

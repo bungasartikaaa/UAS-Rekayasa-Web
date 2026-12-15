@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('talents', function (Blueprint $table) {
-            $table->bigIncrements('id_talent');
+            $table->string('id_talent', 20)->primary();
             $table->string('nama_talent', 150);
             $table->string('kategori', 100);
             $table->string('foto', 255);

@@ -10,17 +10,17 @@ return new class extends Migration
      * Run the migrations.
      */
     public function up(): void
-{
-    Schema::create('campaigns', function (Blueprint $table) {
-        $table->id();
-        $table->string('gambar');
-        $table->string('nama_produk');
-        $table->string('platform');
-        $table->string('durasi');
-        $table->decimal('biaya', 15, 2);
-        $table->timestamps();
-    });
-}
+    {
+        Schema::create('campaigns', function (Blueprint $table) {
+            $table->string('id_campaign', 20)->primary();
+            $table->string('gambar');
+            $table->string('nama_produk');
+            $table->string('platform');
+            $table->string('durasi');
+            $table->decimal('biaya', 15, 2);
+            $table->timestamps();
+        });
+    }
 
     /**
      * Reverse the migrations.

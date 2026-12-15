@@ -19,10 +19,20 @@ Route::get('/campaign-image/{id}', function (string $id): Response {
 
     abort_unless($campaign->gambar_data, 404);
 
-    $mime = $campaign->gambar_mime ?: 'image/jpeg';
-    $binary = base64_decode($campaign->gambar_data, true);
+    $encoded = str_starts_with($campaign->gambar_data, 'data:')
+        ? substr($campaign->gambar_data, strpos($campaign->gambar_data, ',') + 1)
+        : $campaign->gambar_data;
+
+    $binary = base64_decode(preg_replace('/\s+/', '', $encoded), true);
 
     abort_if($binary === false, 404);
+
+    $mime = $campaign->gambar_mime ?: 'application/octet-stream';
+    $imageInfo = getimagesizefromstring($binary);
+
+    if ($imageInfo !== false) {
+        $mime = $imageInfo['mime'];
+    }
 
     return response($binary, 200)
         ->header('Content-Type', $mime)

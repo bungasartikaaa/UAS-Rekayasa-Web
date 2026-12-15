@@ -113,6 +113,8 @@
                                         alt="{{ $campaign->nama_produk }}"
                                         width="65"
                                         height="75"
+                                    loading="eager"
+                                    decoding="sync"
                                         style="object-fit: cover;"
                                         onerror="this.onerror=null;this.src='{{ asset('assets/images/bguas.jpeg') }}';">
                                 </td>

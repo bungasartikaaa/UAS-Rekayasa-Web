@@ -12,8 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('campaign_talent', function (Blueprint $table) {
-            $table->unsignedBigInteger('id_campaign');
-            $table->unsignedBigInteger('id_talent');
+            $table->string('id_campaign', 20);
+            $table->string('id_talent', 20);
             $table->string('peran', 100)->nullable();
 
             $table->foreign('id_campaign')
