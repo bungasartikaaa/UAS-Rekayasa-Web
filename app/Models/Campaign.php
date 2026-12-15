@@ -3,16 +3,20 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Storage;
 
 class Campaign extends Model
 {
+    protected $table = 'campaigns';
+
     protected $primaryKey = 'id_campaign';
 
-    public $incrementing = true;
+    public $incrementing = false;
 
-    protected $keyType = 'int';
+    protected $keyType = 'string';
 
     protected $fillable = [
+        'id_campaign',
         'gambar',
         'nama_produk',
         'brand',
@@ -49,14 +53,65 @@ class Campaign extends Model
 
     public function getGambarUrlAttribute()
     {
-        if (!$this->gambar) {
+        if (! $this->gambar) {
             return null;
         }
 
         if (str_starts_with($this->gambar, 'campaigns/')) {
-            return asset('storage/' . $this->gambar);
+            return asset('storage/'.$this->gambar);
         }
 
         return asset($this->gambar);
+    }
+
+    public function getGambarPdfDataAttribute(): ?string
+    {
+        if (! $this->gambar) {
+            return null;
+        }
+
+        $disk = Storage::disk('public');
+        $contents = null;
+
+        if ($disk->exists($this->gambar)) {
+            $contents = $disk->get($this->gambar);
+        } else {
+            $publicPath = public_path($this->gambar);
+
+            if (is_file($publicPath)) {
+                $contents = file_get_contents($publicPath);
+            }
+        }
+
+        if ($contents === null || $contents === false) {
+            return null;
+        }
+
+        $imageInfo = getimagesizefromstring($contents);
+
+        if ($imageInfo === false) {
+            return null;
+        }
+
+        $mimeType = $imageInfo['mime'];
+        $supportedTypes = ['image/jpeg', 'image/png'];
+
+        if ($mimeType === 'image/webp' && function_exists('imagecreatefromwebp') && function_exists('imagejpeg')) {
+            $webp = imagecreatefromstring($contents);
+
+            if ($webp !== false) {
+                ob_start();
+                imagejpeg($webp, null, 90);
+                $contents = ob_get_clean();
+                imagedestroy($webp);
+                $mimeType = 'image/jpeg';
+            }
+        }
+
+        if (! in_array($mimeType, $supportedTypes, true)) {
+            return null;
+        }
+
+        return 'data:'.$mimeType.';base64,'.base64_encode($contents);
     }
 }

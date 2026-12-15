@@ -2,18 +2,31 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Talent;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
-use App\Models\Talent;
 
 class TalentController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $talents = Talent::latest()->paginate(10);
+        $search = $request->search;
+
+        $talents = Talent::query()
+            ->when($search, function ($query) use ($search) {
+                $query->where(function ($q) use ($search) {
+                    $q->where('id_talent', 'like', "%{$search}%")
+                        ->orWhere('nama_talent', 'like', "%{$search}%")
+                        ->orWhere('kategori', 'like', "%{$search}%")
+                        ->orWhere('kontak', 'like', "%{$search}%");
+                });
+            })
+            ->orderBy('id_talent', 'asc')
+            ->paginate(10)
+            ->withQueryString();
 
         return view('admin.talents.index', compact('talents'));
     }
@@ -40,11 +53,25 @@ class TalentController extends Controller
         ]);
 
         $validated['foto'] = $request->file('foto')->store('talents', 'public');
+        $validated['id_talent'] = $this->generateTalentId();
 
         Talent::create($validated);
 
         return redirect()->route('admin.talents.index')
             ->with('success', 'Talent berhasil ditambahkan.');
+    }
+
+    private function generateTalentId(): string
+    {
+        $lastTalent = Talent::where('id_talent', 'like', 'TLN-%')
+            ->orderByRaw('CAST(SUBSTRING(id_talent, 5) AS UNSIGNED) DESC')
+            ->first();
+
+        $number = $lastTalent
+            ? ((int) substr($lastTalent->id_talent, 4)) + 1
+            : 1;
+
+        return 'TLN-'.str_pad($number, 3, '0', STR_PAD_LEFT);
     }
 
     /**

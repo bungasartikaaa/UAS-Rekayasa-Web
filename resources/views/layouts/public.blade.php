@@ -11,19 +11,28 @@
 </head>
 <body class="fashion-home">
 
-    {{-- NAVBAR --}}
-    <nav class="fashion-navbar">
+    
+{{-- NAVBAR --}}
+<nav class="fashion-navbar">
 
-        <a href="{{ route('home') }}" class="fashion-logo">
-            NUVE AGENCY
-        </a>
+    <a href="{{ route('home') }}" class="fashion-logo">
+        NUVE AGENCY
+    </a>
 
-        <div class="fashion-nav-links">
-    <a href="{{ route('home') }}">Beranda</a>
-    <a href="{{ route('campaign') }}">Campaign Iklan</a>
-    <a href="{{ route('profile') }}">Profil</a>
-    <a href="{{ route('contact') }}">Contact</a>
-</div>
+    {{-- TOMBOL HAMBURGER --}}
+    <button type="button" class="hamburger-menu" id="hamburgerMenu"
+        aria-label="Buka menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    {{-- MENU --}}
+    <div class="fashion-nav-links" id="fashionNavLinks">
+        <a href="{{ route('home') }}">Beranda</a>
+        <a href="{{ route('campaign') }}">Campaign Iklan</a>
+        <a href="{{ route('profile') }}">Profil</a>
+        <a href="{{ route('contact') }}">Contact</a>
 
         @if(Auth::check())
             <a href="{{ route('admin.dashboard') }}" class="admin-login">
@@ -34,8 +43,10 @@
                 LOGIN ADMIN
             </a>
         @endif
+    </div>
 
-    </nav>
+</nav>
+
 
     {{-- CONTENT --}}
     @yield('content')
@@ -70,6 +81,8 @@
         <div class="footer-bottom">
             <small>
                 © 2026 PROYEK NUVE AGENCY. HAK CIPTA DILINDUNGI.
+                <br> Website ini dibuat sebagai proyek tugas perkuliahan
+        Program Studi Sistem Informasi.</div>
             </small>
         </div>
 

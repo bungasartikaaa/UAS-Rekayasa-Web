@@ -4,9 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Models\Campaign;
 use App\Models\Talent;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 class CampaignController extends Controller
 {
@@ -18,14 +19,14 @@ class CampaignController extends Controller
 
             $query->where(function ($q) use ($search) {
                 $q->where('nama_produk', 'like', "%{$search}%")
-                  ->orWhere('nama_campaign', 'like', "%{$search}%")
-                  ->orWhere('brand', 'like', "%{$search}%")
-                  ->orWhere('platform', 'like', "%{$search}%");
+                    ->orWhere('nama_campaign', 'like', "%{$search}%")
+                    ->orWhere('brand', 'like', "%{$search}%")
+                    ->orWhere('platform', 'like', "%{$search}%");
             });
         })
-        ->latest()
-        ->paginate(10)
-        ->withQueryString();
+            ->latest()
+            ->paginate(10)
+            ->withQueryString();
 
         return view('admin.campaigns.index', compact('campaigns'));
     }
@@ -38,6 +39,20 @@ class CampaignController extends Controller
         return view('admin.campaigns.form', compact('talents'));
     }
 
+    // Membuat ID campaign
+    private function generateCampaignId(): string
+    {
+        $lastCampaign = Campaign::where('id_campaign', 'like', 'CMP-%')
+            ->orderByRaw('CAST(SUBSTRING(id_campaign, 5) AS UNSIGNED) DESC')
+            ->first();
+
+        $number = $lastCampaign
+            ? ((int) substr($lastCampaign->id_campaign, 4)) + 1
+            : 1;
+
+        return 'CMP-'.str_pad($number, 3, '0', STR_PAD_LEFT);
+    }
+
     // Menyimpan campaign
     public function store(Request $request)
     {
@@ -47,7 +62,6 @@ class CampaignController extends Controller
             'nama_produk' => 'required|string|max:255',
             'platform' => 'required|string|max:100',
             'durasi' => 'required|string|max:100',
-            'talent' => 'nullable|string|max:255',
             'konsep' => 'nullable|string|max:5000',
             'brief' => 'nullable|string|max:5000',
             'target_audiens' => 'nullable|string|max:255',
@@ -57,30 +71,31 @@ class CampaignController extends Controller
             'biaya' => 'required|numeric|min:0',
             'gambar' => 'required|image|mimes:jpg,jpeg,png,webp|max:2048',
             'talent_ids' => 'nullable|array',
-            'talent_ids.*' => 'integer|exists:talents,id_talent',
+            'talent_ids.*' => 'string|exists:talents,id_talent',
             'peran' => 'nullable|array',
             'peran.*' => 'nullable|string|max:100',
-        ], [
-            'nama_produk.required' => 'Nama produk wajib diisi.',
-            'nama_produk.string' => 'Nama produk harus berupa teks.',
-            'nama_produk.max' => 'Nama produk maksimal 255 karakter.',
-            'platform.required' => 'Platform wajib dipilih.',
-            'platform.string' => 'Platform tidak valid.',
-            'durasi.required' => 'Durasi campaign wajib diisi.',
-            'biaya.required' => 'Biaya campaign wajib diisi.',
-            'biaya.numeric' => 'Biaya campaign harus berupa angka.',
-            'biaya.min' => 'Biaya campaign tidak boleh kurang dari 0.',
-            'gambar.required' => 'Gambar produk wajib diunggah.',
-            'gambar.image' => 'File harus berupa gambar.',
-            'gambar.mimes' => 'Format gambar harus JPG, JPEG, PNG, atau WEBP.',
-            'gambar.max' => 'Ukuran gambar maksimal 2 MB.',
         ]);
 
-        $validated['gambar'] = $request->file('gambar')
-            ->store('campaigns', 'public');
+        $gambarPath = $request->file('gambar')->store('campaigns', 'public');
 
-        $campaign = Campaign::create($validated);
-        $this->syncTalents($campaign, $request);
+        try {
+            DB::transaction(function () use ($validated, $request, $gambarPath) {
+
+                $campaignData = collect($validated)
+                    ->except(['talent_ids', 'peran', 'gambar'])
+                    ->toArray();
+
+                $campaignData['id_campaign'] = $this->generateCampaignId();
+                $campaignData['gambar'] = $gambarPath;
+
+                $campaign = Campaign::create($campaignData);
+
+                $this->syncTalents($campaign, $request);
+            });
+        } catch (\Throwable $e) {
+            Storage::disk('public')->delete($gambarPath);
+            throw $e;
+        }
 
         return redirect()->route('admin.campaigns.index')
             ->with('success', 'Campaign berhasil ditambahkan.');
@@ -89,7 +104,7 @@ class CampaignController extends Controller
     // Form edit
     public function edit($id)
     {
-        $campaign = Campaign::findOrFail($id);
+        $campaign = Campaign::with('talents')->findOrFail($id);
         $talents = Talent::orderBy('nama_talent')->get();
 
         return view('admin.campaigns.form', compact('campaign', 'talents'));
@@ -106,7 +121,6 @@ class CampaignController extends Controller
             'nama_produk' => 'required|string|max:255',
             'platform' => 'required|string|max:100',
             'durasi' => 'required|string|max:100',
-            'talent' => 'nullable|string|max:255',
             'konsep' => 'nullable|string|max:5000',
             'brief' => 'nullable|string|max:5000',
             'target_audiens' => 'nullable|string|max:255',
@@ -116,48 +130,56 @@ class CampaignController extends Controller
             'biaya' => 'required|numeric|min:0',
             'gambar' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'talent_ids' => 'nullable|array',
-            'talent_ids.*' => 'integer|exists:talents,id_talent',
+            'talent_ids.*' => 'string|exists:talents,id_talent',
             'peran' => 'nullable|array',
             'peran.*' => 'nullable|string|max:100',
-        ], [
-            'nama_produk.required' => 'Nama produk wajib diisi.',
-            'nama_produk.string' => 'Nama produk harus berupa teks.',
-            'nama_produk.max' => 'Nama produk maksimal 255 karakter.',
-            'platform.required' => 'Platform wajib dipilih.',
-            'platform.string' => 'Platform tidak valid.',
-            'durasi.required' => 'Durasi campaign wajib diisi.',
-            'biaya.required' => 'Biaya campaign wajib diisi.',
-            'biaya.numeric' => 'Biaya campaign harus berupa angka.',
-            'biaya.min' => 'Biaya campaign tidak boleh kurang dari 0.',
-            'gambar.image' => 'File harus berupa gambar.',
-            'gambar.mimes' => 'Format gambar harus JPG, JPEG, PNG, atau WEBP.',
-            'gambar.max' => 'Ukuran gambar maksimal 2 MB.',
         ]);
 
-        // Mengganti gambar jika ada gambar baru
+        $oldImage = $campaign->gambar;
+        $newImage = null;
+
         if ($request->hasFile('gambar')) {
-
-            if ($campaign->gambar) {
-                Storage::disk('public')->delete($campaign->gambar);
-            }
-
-            $validated['gambar'] = $request->file('gambar')
+            $newImage = $request->file('gambar')
                 ->store('campaigns', 'public');
-        } else {
-            unset($validated['gambar']);
         }
 
-        $campaign->update($validated);
-        $this->syncTalents($campaign, $request);
+        try {
+            DB::transaction(function () use ($campaign, $validated, $request, $newImage) {
+
+                $campaignData = collect($validated)
+                    ->except(['talent_ids', 'peran', 'gambar'])
+                    ->toArray();
+
+                if ($newImage) {
+                    $campaignData['gambar'] = $newImage;
+                }
+
+                $campaign->update($campaignData);
+
+                $this->syncTalents($campaign, $request);
+            });
+        } catch (\Throwable $e) {
+            if ($newImage) {
+                Storage::disk('public')->delete($newImage);
+            }
+
+            throw $e;
+        }
+
+        if ($newImage && $oldImage) {
+            Storage::disk('public')->delete($oldImage);
+        }
 
         return redirect()->route('admin.campaigns.index')
             ->with('success', 'Campaign berhasil diperbarui.');
     }
 
+    // Menyimpan relasi talent
     private function syncTalents(Campaign $campaign, Request $request): void
     {
         $talentIds = $request->input('talent_ids', []);
         $roles = $request->input('peran', []);
+
         $syncData = [];
 
         foreach ($talentIds as $talentId) {
@@ -185,30 +207,34 @@ class CampaignController extends Controller
     }
 
     // Preview seluruh campaign
+    // Export seluruh campaign
     public function exportPdf()
     {
-        $campaigns = Campaign::latest()->get();
+        $campaigns = Campaign::with('talents')
+            ->latest()
+            ->get();
 
         $pdf = Pdf::loadView(
             'admin.campaigns.pdf',
             compact('campaigns')
-        );
+        )->setPaper('a4', 'landscape');
 
         return $pdf->stream('laporan-campaign.pdf');
     }
 
-    // Preview satu campaign
+    // Export satu campaign
     public function singlePdf($id)
     {
-        $campaign = Campaign::findOrFail($id);
+        $campaign = Campaign::with('talents')
+            ->findOrFail($id);
 
         $pdf = Pdf::loadView(
             'admin.campaigns.single-pdf',
             compact('campaign')
-        );
+        )->setPaper('a4', 'portrait');
 
         return $pdf->stream(
-            'campaign-' . $campaign->id_campaign . '.pdf'
+            'campaign-'.$campaign->id_campaign.'.pdf'
         );
     }
 }

@@ -1206,6 +1206,170 @@ table.campaign-table tbody tr:nth-child(even) {
     }
 }
 
+.fashion-navbar {
+    min-height: 45px;
+    padding: 5px 25px;
+}
+
+.fashion-logo {
+    font-size: 19px;
+    letter-spacing: 3px;
+}
+
+.hamburger-menu {
+    gap: 4px;
+    padding: 5px;
+}
+
+.hamburger-menu span {
+    width: 18px;
+    height: 1px;
+}
+
+.hamburger-menu.active span:nth-child(1) {
+    transform: translateY(5px) rotate(45deg);
+}
+
+.hamburger-menu.active span:nth-child(3) {
+    transform: translateY(-5px) rotate(-45deg);
+}
+
+.fashion-nav-links {
+    padding: 8px 25px 14px;
+}
+
+.fashion-nav-links a {
+    padding: 9px 0;
+    font-size: 11px;
+}
+
+.fashion-nav-links .admin-login {
+    padding: 7px 10px;
+    font-size: 9px;
+    margin-top: 8px;
+}
+
+@media (max-width: 768px) {
+    .fashion-navbar {
+        padding: 5px 15px;
+    }
+
+    .fashion-logo {
+        font-size: 17px;
+    }
+
+    .fashion-nav-links {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+}
+
+/* NAVBAR */
+.fashion-navbar {
+    width: 100%;
+    min-height: 58px;
+    padding: 8px 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    background: #f8f7f2;
+    z-index: 1000;
+}
+
+.fashion-logo {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    color: #292723;
+    text-decoration: none;
+}
+
+/* HAMBURGER */
+.hamburger-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 7px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.hamburger-menu span {
+    display: block;
+    width: 22px;
+    height: 1.5px;
+    background: #292723;
+    transition: 0.3s ease;
+}
+
+/* ANIMASI */
+.hamburger-menu.active span:nth-child(1) {
+    transform: translateY(6.5px) rotate(45deg);
+}
+
+.hamburger-menu.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger-menu.active span:nth-child(3) {
+    transform: translateY(-6.5px) rotate(-45deg);
+}
+
+/* DROPDOWN */
+.fashion-nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    padding: 10px 35px 18px;
+    background: #f8f7f2;
+    flex-direction: column;
+    border-top: 1px solid #dedbd3;
+}
+
+.fashion-nav-links.active {
+    display: flex;
+}
+
+.fashion-nav-links a {
+    padding: 11px 0;
+    color: #292723;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid #e5e2da;
+}
+
+.fashion-nav-links .admin-login {
+    width: fit-content;
+    margin-top: 10px;
+    padding: 9px 13px;
+    border: 1px solid #292723;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 768px) {
+    .fashion-navbar {
+        padding: 8px 20px;
+    }
+
+    .fashion-logo {
+        font-size: 21px;
+        letter-spacing: 3px;
+    }
+
+    .fashion-nav-links {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+}
+
+
 
 
 /* ==============================

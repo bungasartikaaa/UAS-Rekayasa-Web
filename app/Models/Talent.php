@@ -10,11 +10,12 @@ class Talent extends Model
 
     protected $primaryKey = 'id_talent';
 
-    public $incrementing = true;
+    public $incrementing = false;
 
-    protected $keyType = 'int';
+    protected $keyType = 'string';
 
     protected $fillable = [
+        'id_talent',
         'nama_talent',
         'kategori',
         'foto',
@@ -32,14 +33,14 @@ class Talent extends Model
         )->withPivot('peran');
     }
 
-    public function getFotoUrlAttribute()
+    public function getFotoUrlAttribute(): ?string
     {
-        if (!$this->foto) {
+        if (! $this->foto) {
             return null;
         }
 
         if (str_starts_with($this->foto, 'talents/')) {
-            return asset('storage/' . $this->foto);
+            return asset('storage/'.$this->foto);
         }
 
         return asset($this->foto);

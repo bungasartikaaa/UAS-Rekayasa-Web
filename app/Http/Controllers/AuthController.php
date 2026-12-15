@@ -22,7 +22,7 @@ class AuthController extends Controller
         if (Auth::attempt($request->only('username', 'password'))) {
             $request->session()->regenerate();
 
-            return redirect()->route('admin.dashboard');
+            return redirect()->route('login.admin');
         }
 
         return back()->withErrors([

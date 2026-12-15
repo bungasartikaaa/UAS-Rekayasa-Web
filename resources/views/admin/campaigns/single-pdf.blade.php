@@ -73,15 +73,21 @@
         <h3>DETAIL CAMPAIGN PRODUK</h3>
     </div>
 
-    <div class="product-image">
-        @php
-            $path = storage_path('app/public/' . $campaign->gambar);
-        @endphp
+    @php
+    $imageData = $campaign->gambar_pdf_data;
+@endphp
 
-        @if(file_exists($path))
-            <img src="{{ $path }}" alt="Gambar Produk">
-        @endif
-    </div>
+<div class="product-image">
+    @if ($imageData)
+        <img
+            src="{{ $imageData }}"
+            alt="Gambar Produk"
+            style="width: 200px; height: 230px;"
+        >
+    @else
+        <p>Gambar tidak tersedia.</p>
+    @endif
+</div>
 
     <table>
         <tr>
