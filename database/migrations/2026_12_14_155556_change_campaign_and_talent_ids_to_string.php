@@ -13,6 +13,10 @@ return new class extends Migration
             return;
         }
 
+        DB::statement('ALTER TABLE campaign_talent DROP FOREIGN KEY campaign_talent_id_campaign_foreign');
+        DB::statement('ALTER TABLE campaign_talent DROP FOREIGN KEY campaign_talent_id_talent_foreign');
+        DB::statement('ALTER TABLE campaign_talent DROP PRIMARY KEY');
+
         // Ubah ID talent menjadi VARCHAR dan hilangkan AUTO_INCREMENT.
         DB::statement('
             ALTER TABLE talents
