@@ -3,6 +3,7 @@
 use App\Models\Campaign;
 use App\Models\Talent;
 use Illuminate\Contracts\Console\Kernel;
+use Illuminate\Support\Facades\Storage;
 
 header('Content-Type: text/plain');
 
@@ -28,13 +29,15 @@ $talent = Talent::query()->latest()->first();
 echo 'Latest campaign: '.($campaign?->nama_produk ?: 'none')."\n";
 echo 'Campaign photo: '.($campaign?->gambar ?: 'none')."\n";
 echo 'Campaign file: '.($campaign?->gambar
-    ? (is_file(rtrim($storageRoot, '/').'/'.$campaign->gambar) ? 'present' : 'missing')
+    ? (Storage::disk('public')->exists($campaign->gambar) ? 'present' : 'missing')
     : 'none')."\n";
 echo 'Campaign URL: '.($campaign?->gambar_url ?: 'none')."\n";
 
 echo 'Latest talent: '.($talent?->nama_talent ?: 'none')."\n";
 echo 'Talent photo: '.($talent?->foto ?: 'none')."\n";
 echo 'Talent file: '.($talent?->foto
-    ? (is_file(rtrim($storageRoot, '/').'/'.$talent->foto) ? 'present' : 'missing')
+    ? (str_starts_with($talent->foto, 'talents/')
+        ? (is_file(rtrim($storageRoot, '/').'/'.$talent->foto) ? 'present' : 'missing')
+        : (is_file(public_path($talent->foto)) ? 'present' : 'missing'))
     : 'none')."\n";
 echo 'Talent URL: '.($talent?->foto_url ?: 'none')."\n";

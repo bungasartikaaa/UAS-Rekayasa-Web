@@ -8,6 +8,28 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\TalentController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
+
+Route::get('/storage/{path}', function (string $path): BinaryFileResponse {
+    $storage = Storage::disk('public');
+
+    abort_unless($storage->exists($path), 404);
+
+    $fullPath = $storage->path($path);
+
+    abort_unless(is_file($fullPath), 404);
+
+    return response()->file($fullPath);
+})->where('path', '.*');
+
+Route::get('/media/{path}', function (string $path): BinaryFileResponse {
+    $storage = Storage::disk('public');
+
+    abort_unless($storage->exists($path), 404);
+
+    return response()->file($storage->path($path));
+})->where('path', '.*');
 
 // Halaman Publik
 Route::get('/campaign', [HomeController::class, 'campaign'])

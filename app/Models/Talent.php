@@ -40,7 +40,7 @@ class Talent extends Model
         }
 
         if (str_starts_with($this->foto, 'talents/')) {
-            return asset('storage/'.$this->foto);
+            return url('/media/'.$this->foto);
         }
 
         return asset($this->foto);

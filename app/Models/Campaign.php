@@ -58,7 +58,7 @@ class Campaign extends Model
         }
 
         if (str_starts_with($this->gambar, 'campaigns/')) {
-            return asset('storage/'.$this->gambar);
+            return url('/media/'.$this->gambar);
         }
 
         return asset($this->gambar);
