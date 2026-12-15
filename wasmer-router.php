@@ -27,7 +27,8 @@ if ($uri !== '/' && is_file($publicFile)) {
 }
 
 if (str_starts_with($uri, '/storage/')) {
-    $storedFile = '/data/storage/app/public/'.ltrim(substr($uri, strlen('/storage/')), '/');
+    $storageRoot = getenv('WASMER_PUBLIC_STORAGE') ?: '/data/storage/app/public';
+    $storedFile = rtrim($storageRoot, '/').'/'.ltrim(substr($uri, strlen('/storage/')), '/');
 
     if (is_file($storedFile)) {
         $mime = mime_content_type($storedFile) ?: 'application/octet-stream';
