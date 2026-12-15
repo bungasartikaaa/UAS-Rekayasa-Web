@@ -82,7 +82,7 @@ class CampaignController extends Controller
         $gambarMime = $gambarFile->getMimeType();
 
         try {
-            DB::transaction(function () use ($validated, $request, $gambarPath) {
+            DB::transaction(function () use ($validated, $request, $gambarPath, $gambarData, $gambarMime) {
 
                 $campaignData = collect($validated)
                     ->except(['talent_ids', 'peran', 'gambar'])
