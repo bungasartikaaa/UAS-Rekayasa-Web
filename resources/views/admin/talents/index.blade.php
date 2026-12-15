@@ -77,6 +77,7 @@
                                         width="65"
                                         height="75"
                                         style="object-fit:cover"
+                                        onerror="this.onerror=null;this.src='{{ asset('assets/images/bguas.jpeg') }}';"
                                     >
                                 @else
                                     <span class="text-muted">Tidak ada foto</span>

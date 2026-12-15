@@ -110,10 +110,11 @@
 
                                 <td>
                                     <img src="{{ $campaign->gambar_url }}"
-     alt="{{ $campaign->nama_produk }}"
-     width="65"
-     height="75"
-     style="object-fit: cover;">
+                                        alt="{{ $campaign->nama_produk }}"
+                                        width="65"
+                                        height="75"
+                                        style="object-fit: cover;"
+                                        onerror="this.onerror=null;this.src='{{ asset('assets/images/bguas.jpeg') }}';">
                                 </td>
 
                                 <td class="fw-semibold">

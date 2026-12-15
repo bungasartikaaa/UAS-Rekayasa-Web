@@ -34,9 +34,10 @@
                     <label class="form-label">Gambar Produk</label>
 
                     <div class="mb-3">
-                        <img src="{{ asset('storage/' . $campaign->gambar) }}"
-     width="150"
-     alt="Gambar produk">
+                        <img src="{{ $campaign->gambar_url }}"
+                            width="150"
+                            alt="Gambar produk"
+                            onerror="this.onerror=null;this.src='{{ asset('assets/images/bguas.jpeg') }}';">
                     </div>
 
                     <input type="file" name="gambar"
