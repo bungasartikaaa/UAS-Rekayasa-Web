@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Storage;
 
 class Talent extends Model
 {
@@ -40,7 +41,11 @@ class Talent extends Model
         }
 
         if (str_starts_with($this->foto, 'talents/')) {
-            return url('/media/'.$this->foto);
+            if (Storage::disk('public')->exists($this->foto)) {
+                return url('/media/'.$this->foto);
+            }
+
+            return asset('assets/images/bguas.jpeg');
         }
 
         return asset($this->foto);
