@@ -76,7 +76,10 @@ class CampaignController extends Controller
             'peran.*' => 'nullable|string|max:100',
         ]);
 
-        $gambarPath = $request->file('gambar')->store('campaigns', 'public');
+        $gambarFile = $request->file('gambar');
+        $gambarPath = $gambarFile->store('campaigns', 'public');
+        $gambarData = base64_encode(file_get_contents($gambarFile->getRealPath()));
+        $gambarMime = $gambarFile->getMimeType();
 
         try {
             DB::transaction(function () use ($validated, $request, $gambarPath) {
@@ -87,6 +90,8 @@ class CampaignController extends Controller
 
                 $campaignData['id_campaign'] = $this->generateCampaignId();
                 $campaignData['gambar'] = $gambarPath;
+                $campaignData['gambar_data'] = $gambarData;
+                $campaignData['gambar_mime'] = $gambarMime;
 
                 $campaign = Campaign::create($campaignData);
 
@@ -137,14 +142,18 @@ class CampaignController extends Controller
 
         $oldImage = $campaign->gambar;
         $newImage = null;
+        $newImageData = null;
+        $newImageMime = null;
 
         if ($request->hasFile('gambar')) {
-            $newImage = $request->file('gambar')
-                ->store('campaigns', 'public');
+            $newImageFile = $request->file('gambar');
+            $newImage = $newImageFile->store('campaigns', 'public');
+            $newImageData = base64_encode(file_get_contents($newImageFile->getRealPath()));
+            $newImageMime = $newImageFile->getMimeType();
         }
 
         try {
-            DB::transaction(function () use ($campaign, $validated, $request, $newImage) {
+            DB::transaction(function () use ($campaign, $validated, $request, $newImage, $newImageData, $newImageMime) {
 
                 $campaignData = collect($validated)
                     ->except(['talent_ids', 'peran', 'gambar'])
@@ -152,6 +161,8 @@ class CampaignController extends Controller
 
                 if ($newImage) {
                     $campaignData['gambar'] = $newImage;
+                    $campaignData['gambar_data'] = $newImageData;
+                    $campaignData['gambar_mime'] = $newImageMime;
                 }
 
                 $campaign->update($campaignData);

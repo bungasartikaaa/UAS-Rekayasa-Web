@@ -20,6 +20,8 @@ class Talent extends Model
         'nama_talent',
         'kategori',
         'foto',
+        'foto_data',
+        'foto_mime',
         'kontak',
         'deskripsi',
     ];
@@ -38,6 +40,10 @@ class Talent extends Model
     {
         if (! $this->foto) {
             return null;
+        }
+
+        if ($this->foto_data) {
+            return url('/talent-photo/'.$this->id_talent);
         }
 
         if (str_starts_with($this->foto, 'talents/')) {

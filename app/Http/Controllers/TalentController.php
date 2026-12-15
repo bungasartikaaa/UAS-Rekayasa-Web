@@ -53,6 +53,9 @@ class TalentController extends Controller
         ]);
 
         $validated['foto'] = $request->file('foto')->store('talents', 'public');
+        $talentFile = $request->file('foto');
+        $validated['foto_data'] = base64_encode(file_get_contents($talentFile->getRealPath()));
+        $validated['foto_mime'] = $talentFile->getMimeType();
         $validated['id_talent'] = $this->generateTalentId();
 
         Talent::create($validated);
@@ -110,11 +113,14 @@ class TalentController extends Controller
         ]);
 
         if ($request->hasFile('foto')) {
+            $talentFile = $request->file('foto');
             if ($talent->foto) {
                 Storage::disk('public')->delete($talent->foto);
             }
 
-            $validated['foto'] = $request->file('foto')->store('talents', 'public');
+            $validated['foto'] = $talentFile->store('talents', 'public');
+            $validated['foto_data'] = base64_encode(file_get_contents($talentFile->getRealPath()));
+            $validated['foto_mime'] = $talentFile->getMimeType();
         } else {
             unset($validated['foto']);
         }

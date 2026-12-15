@@ -18,6 +18,8 @@ class Campaign extends Model
     protected $fillable = [
         'id_campaign',
         'gambar',
+        'gambar_data',
+        'gambar_mime',
         'nama_produk',
         'brand',
         'nama_campaign',
@@ -55,6 +57,10 @@ class Campaign extends Model
     {
         if (! $this->gambar) {
             return null;
+        }
+
+        if ($this->gambar_data) {
+            return url('/campaign-image/'.$this->id_campaign);
         }
 
         if (str_starts_with($this->gambar, 'campaigns/')) {

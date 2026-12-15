@@ -6,10 +6,43 @@ use App\Http\Controllers\CampaignController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\TalentController;
+use App\Models\Campaign;
+use App\Models\Talent;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
+use Symfony\Component\HttpFoundation\Response;
+
+Route::get('/campaign-image/{id}', function (string $id): Response {
+    $campaign = Campaign::findOrFail($id);
+
+    abort_unless($campaign->gambar_data, 404);
+
+    $mime = $campaign->gambar_mime ?: 'image/jpeg';
+    $binary = base64_decode($campaign->gambar_data, true);
+
+    abort_if($binary === false, 404);
+
+    return response($binary, 200)
+        ->header('Content-Type', $mime)
+        ->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
+})->name('campaign.image');
+
+Route::get('/talent-photo/{id}', function (string $id): Response {
+    $talent = Talent::findOrFail($id);
+
+    abort_unless($talent->foto_data, 404);
+
+    $mime = $talent->foto_mime ?: 'image/jpeg';
+    $binary = base64_decode($talent->foto_data, true);
+
+    abort_if($binary === false, 404);
+
+    return response($binary, 200)
+        ->header('Content-Type', $mime)
+        ->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
+})->name('talent.photo');
 
 Route::get('/storage/{path}', function (string $path): BinaryFileResponse {
     $storage = Storage::disk('public');
